@@ -60,8 +60,13 @@ namespace vMenuClient
             menu.OnCheckboxChange += (_menu, _item, _index, _checked) => {
                 if (_item == clientSidedEnabled)
                 {
-                    //Debug.WriteLine($"{_checked}");
                     ClientWeatherTimeBool = _checked;
+                    if (!_checked)
+                    {
+                        ClearOverrideWeather();
+                        ClearWeatherTypePersist();
+                        SetWeatherTypeNowPersist(EventManager.GetServerWeather);
+                    }
                 }
             };            
         }
