@@ -11,12 +11,11 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\SharedClasses\ConfigManager.cs" Link="ConfigManager.cs" />
-    <Compile Include="..\SharedClasses\PermissionsManager.cs" Link="PermissionsManager.cs" />
+    <Compile Include="..\SharedClasses\*.cs" Link="*.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MenuAPI.FiveM" Version="3.2.2" />
+    <PackageReference Include="MenuAPI.FiveM" Version="4.0.1" />
 
     <Reference Include="Microsoft.CSharp" />
     
@@ -33,6 +32,11 @@
   
   <ItemGroup>
     <Resource Include="data\overlays.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The NUI page MenuAPI draws the menus on. -->
+    <None Include="..\assets\index.html" Link="index.html" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   
   <ItemGroup>
@@ -51,7 +55,7 @@
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="if exist &quot;$(SolutionDir)\postbuild.cmd&quot; &quot;$(SolutionDir)postbuild.cmd&quot;" />
+    <Exec Condition="'$(OS)' == 'Windows_NT'" Command="if exist &quot;$(SolutionDir)postbuild.cmd&quot; &quot;$(SolutionDir)postbuild.cmd&quot;" />
   </Target>
 
   <ItemGroup>

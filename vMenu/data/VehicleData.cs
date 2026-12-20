@@ -322,7 +322,6 @@ namespace vMenuClient.data
             new VehicleColor(133, "OLIVE_GREEN"),
         };
 
-        // Chameleon Colour List //
         public static readonly List<VehicleColor> ChameleonColors = new()
         {
             new VehicleColor(223, "G9_PAINT01"),
@@ -341,6 +340,23 @@ namespace vMenuClient.data
             new VehicleColor(236, "G9_PAINT14"),
             new VehicleColor(237, "G9_PAINT15"),
             new VehicleColor(238, "G9_PAINT16"),
+        };
+
+        public static readonly List<int[]> NeonLightColors = new()
+        {
+            { new int[3] { 255, 255, 255 } },   // White
+            { new int[3] { 2, 21, 255 } },      // Blue
+            { new int[3] { 3, 83, 255 } },      // Electric blue
+            { new int[3] { 0, 255, 140 } },     // Mint Green
+            { new int[3] { 94, 255, 1 } },      // Lime Green
+            { new int[3] { 255, 255, 0 } },     // Yellow
+            { new int[3] { 255, 150, 5 } },     // Golden Shower
+            { new int[3] { 255, 62, 0 } },      // Orange
+            { new int[3] { 255, 0, 0 } },       // Red
+            { new int[3] { 255, 50, 100 } },    // Pony Pink
+            { new int[3] { 255, 5, 190 } },     // Hot Pink
+            { new int[3] { 35, 1, 255 } },      // Purple
+            { new int[3] { 15, 3, 255 } },      // Blacklight
         };
 
         public static class Vehicles
@@ -384,6 +400,8 @@ namespace vMenuClient.data
                 "COGNOSCENTI",
                 "COGNOSCENTI2",
                 "DEITY", // THE CONTRACT (MPSECURITY) DLC - Requires b2545
+                "DRIFTCHAVOSV6", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
+                "DRIFTHARDY", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "DRIFTVORSCHLAG", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
                 "EMPEROR",
                 "EMPEROR2",
@@ -391,10 +409,13 @@ namespace vMenuClient.data
                 "FUGITIVE",
                 "GLENDALE",
                 "GLENDALE2", // SUMMER SPECIAL (MPSUM) DLC - Requires b2060
+                "HARDY", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "IMPALER5", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "INGOT",
                 "INTRUDER",
                 "LIMO2",
+                "MERULA", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
+                "MINIMUS", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "PREMIER",
                 "PRIMO",
                 "PRIMO2",
@@ -404,6 +425,7 @@ namespace vMenuClient.data
                 "SCHAFTER2",
                 "SCHAFTER5",
                 "SCHAFTER6",
+                "SENTINEL6", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "STAFFORD",
                 "STANIER",
                 "STRATUM",
@@ -440,6 +462,8 @@ namespace vMenuClient.data
                 "DORADO", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "DUBSTA",
                 "DUBSTA2",
+                "ESTRIDE", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
+                "EVERON3", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "FQ2",
                 "GRANGER",
                 "GRANGER2", // THE CONTRACT (MPSECURITY) DLC - Requires b2545
@@ -465,6 +489,8 @@ namespace vMenuClient.data
                 "SQUADDIE", // CAYO PERICO (MPHEIST4) DLC - Requires b2189
                 "TOROS",
                 "VIVANITE", // CHOP SHOP (MP2023_02) DLC - Requires b3095
+                "WARDEN", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
+                "WOODLANDER", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "XLS",
                 "XLS2",
             };
@@ -474,6 +500,7 @@ namespace vMenuClient.data
             {
                 "COGCABRIO",
                 "DRIFTFR36", // CHOP SHOP (MP2023_02) DLC - Requires b3095
+                "DRIFTSENTINEL2", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "EUROSX32", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
                 "EXEMPLAR",
                 "F620",
@@ -520,6 +547,10 @@ namespace vMenuClient.data
                 "DOMINATOR7", // LS TUNERS (MPTUNER) DLC - Requires b2372
                 "DOMINATOR8", // LS TUNERS (MPTUNER) DLC - Requires b2372
                 "DOMINATOR9", // CHOP SHOP (MP2023_02) DLC - Requires b3095
+                "DRIFTDOMINATOR8", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
+                "DRIFTDOMINATOR9", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
+                "DRIFTDOMINATOR10", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
+                "DRIFTGAUNTLET4", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "DRIFTYOSEMITE", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "DUKES",
                 "DUKES2",
@@ -573,6 +604,7 @@ namespace vMenuClient.data
                 "TAHOMA", // DRUG WARS (MPCHRISTMAS3) DLC - Requires b2802
                 "TAMPA",
                 "TAMPA3",
+                "TAMPA4", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "TULIP",
                 "TULIP2", // DRUG WARS (MPCHRISTMAS3) DLC - Requires b2802
                 "VAMOS",
@@ -593,12 +625,14 @@ namespace vMenuClient.data
             public static List<string> SportsClassics { get; } = new List<string>()
             {
                 "ARDENT",
+                "ASTRALE", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "BTYPE",
                 "BTYPE2",
                 "BTYPE3",
                 "CASCO",
                 "CHEBUREK",
                 "CHEETAH2",
+                "CHEETAH3", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "COQUETTE2",
                 "COQUETTE5", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
                 "DELUXO",
@@ -609,7 +643,9 @@ namespace vMenuClient.data
                 "FAGALOA",
                 "FELTZER3", // Stirling GT
                 "GT500",
+                "GT750", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "INFERNUS2",
+                "ITALI2", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "JB700",
                 "JB7002", // CASINO HEIST (MPHEIST3) DLC - Requires b2060
                 "JESTER3",
@@ -659,6 +695,7 @@ namespace vMenuClient.data
                 "BUFFALO3",
                 "CALICO", // LS TUNERS (MPTUNER) DLC - Requires b2372
                 "CARBONIZZARE",
+                "CARTUCCIA", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "COMET2",
                 "COMET3",
                 "COMET4",
@@ -671,13 +708,16 @@ namespace vMenuClient.data
                 "CORSITA", // CRIMINAL ENTERPRISES (MPSUM2) DLC - Requires b2699
                 "COUREUR", // SA MERCENARIES (MP2023_01) DLC - Requires b2944
                 "CYPHER", // LS TUNERS (MPTUNER) DLC - Requires b2372
+                "DRIFTCOQUETTE", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "DRIFTCYPHER", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
                 "DRAFTER", // CASINO AND RESORT (MPVINEWOOD) DLC - Requires b2060
+                "DRIFTELEGY", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "DRIFTEUROS", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "DRIFTFUTO", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "DRIFTFUTO2", // AGENTS OF SABOTAGE (MP2024_02) DLC - Requires b3407
                 "DRIFTJESTER", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "DRIFTREMUS", // CHOP SHOP (MP2023_02) DLC - Requires b3095
+                "DRIFTRT3000", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "DRIFTSENTINEL", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
                 "DRIFTTAMPA", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "DRIFTZR350", // CHOP SHOP (MP2023_02) DLC - Requires b3095
@@ -731,6 +771,7 @@ namespace vMenuClient.data
                 "RAIDEN",
                 "RAPIDGT",
                 "RAPIDGT2",
+                "RAPIDGT4", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "RAPTOR",
                 "REMUS", // LS TUNERS (MPTUNER) DLC - Requires b2372
                 "REVOLTER",
@@ -744,6 +785,7 @@ namespace vMenuClient.data
                 "SCHWARZER",
                 "SENTINEL3",
                 "SENTINEL4", // CRIMINAL ENTERPRISES (MPSUM2) DLC - Requires b2699
+                "SENTINEL5", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "SEVEN70",
                 "SM722", // CRIMINAL ENTERPRISES (MPSUM2) DLC - Requires b2699
                 "SPECTER",
@@ -785,8 +827,10 @@ namespace vMenuClient.data
                 "ENTITY2",
                 "ENTITY3", // DRUG WARS (MPCHRISTMAS3) DLC - Requires b2802
                 "FMJ",
+                "FMJ2", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "FURIA", // CASINO HEIST (MPHEIST3) DLC - Requires b2060
                 "GP1",
+                "HORUS", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "IGNUS", // THE CONTRACT (MPSECURITY) DLC - Requires b2545
                 "INFERNUS",
                 "ITALIGTB",
@@ -794,6 +838,8 @@ namespace vMenuClient.data
                 "KRIEGER", // CASINO AND RESORT (MPVINEWOOD) DLC - Requires b2060
                 "LE7B",
                 "LM87", // CRIMINAL ENTERPRISES (MPSUM2) DLC - Requires b2699
+                "LRCGT", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
+                "LUIVA", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "NERO",
                 "NERO2",
                 "OSIRIS",
@@ -807,6 +853,7 @@ namespace vMenuClient.data
                 "SCRAMJET",
                 "SHEAVA", // ETR1
                 "SULTANRS",
+                "SUZUME", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "T20",
                 "TAIPAN",
                 "TEMPESTA",
@@ -820,12 +867,14 @@ namespace vMenuClient.data
                 "TYRUS",
                 "VACCA",
                 "VAGNER",
+                "VELENOGT", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "VIGILANTE",
                 "VIRTUE", // DRUG WARS (MPCHRISTMAS3) DLC - Requires b2802
                 "VISIONE",
                 "VOLTIC",
                 "VOLTIC2",
                 "XA21",
+                "XTREME", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "ZENO", // THE CONTRACT (MPSECURITY) DLC - Requires b2545
                 "ZENTORNO",
                 "ZORRUSSO", // CASINO AND RESORT (MPVINEWOOD) DLC - Requires b2060
@@ -916,8 +965,10 @@ namespace vMenuClient.data
                 "BRUTUS3",
                 "CARACARA",
                 "CARACARA2", // CASINO AND RESORT (MPVINEWOOD) DLC - Requires b2060
+                "CARACARA3", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "DLOADER",
                 "DRAUGUR", // CRIMINAL ENTERPRISES (MPSUM2) DLC - Requires b2699
+                "DRIFTL352", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "DUBSTA3",
                 "DUNE",
                 "DUNE2",
@@ -934,6 +985,7 @@ namespace vMenuClient.data
                 "INSURGENT3",
                 "KALAHARI",
                 "KAMACHO",
+                "L352", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "MARSHALL",
                 "MENACER",
                 "MESA3",
@@ -975,6 +1027,7 @@ namespace vMenuClient.data
                 "CUTTER",
                 "DUMP",
                 "FLATBED",
+                "FLATBED2", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "GUARDIAN",
                 "HANDLER",
                 "MIXER",
@@ -992,7 +1045,9 @@ namespace vMenuClient.data
                 "CADDY2",
                 "CADDY3",
                 "DOCKTUG",
+                "DRIFTKEITORA", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "FORKLIFT",
+                "KEITORA", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "MOWER", // Lawnmower
                 "RIPLEY",
                 "SADLER",
@@ -1025,6 +1080,7 @@ namespace vMenuClient.data
                 "TR2", // Large Vehicle Trailer
                 "TR4", // Large Vehicle Trailer (Mission Cars)
                 "TRFLAT", // Large Flatbed Empty Trailer
+                "TRFLAT2", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "TRAILERS", // Container/Curtain Trailer
                 "TRAILERS4", // White Container Trailer
                 "TRAILERS2", // Box Trailer
@@ -1074,6 +1130,7 @@ namespace vMenuClient.data
                 "GBURRITO2",
                 "JOURNEY",
                 "JOURNEY2", // DRUG WARS (MPCHRISTMAS3) DLC - Requires b2802
+                "LAUFER", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "MINIVAN",
                 "MINIVAN2",
                 "PARADISE",
@@ -1162,6 +1219,7 @@ namespace vMenuClient.data
                 "HAVOK",
                 "HUNTER",
                 "MAVERICK",
+                "MAVERICK2", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "POLMAV",
                 "SAVAGE",
                 "SEASPARROW",
@@ -1243,6 +1301,7 @@ namespace vMenuClient.data
                 "TOURBUS",
                 "TRASH",
                 "TRASH2",
+                "VIVANITE2", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "WASTELANDER",
             };
             #endregion
@@ -1255,6 +1314,8 @@ namespace vMenuClient.data
                 "FIRETRUK",
                 "LGUARD",
                 "PBUS",
+                "POLBUFFALO", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
+                "POLBUFFALO6", // A SAFEHOUSE IN THE HILLS (MP2025_02) DLC - Requires b3717
                 "POLCARACARA", // AGENTS OF SABOTAGE (MP2024_02) DLC - Requires b3407
                 "POLCOQUETTE4", // AGENTS OF SABOTAGE (MP2024_02) DLC - Requires b3407
                 "POLDOMINATOR10", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
@@ -1268,10 +1329,12 @@ namespace vMenuClient.data
                 "POLICE4",
                 "POLICE5", // CHOP SHOP (MP2023_02) DLC - Requires b3095
                 "POLICEB",
+                "POLICEB2", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "POLICEOLD1",
                 "POLICEOLD2",
                 "POLICET",
                 "POLICET3", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
+                "POLIGNUS", // KORTZ CENTER HEIST (MP2026_01) DLC - Requires b3889
                 "POLIMPALER5", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
                 "POLIMPALER6", // BOTTOM DOLLAR BOUNTIES (MP2024_01) DLC - Requires b3258
                 "POLMAV",
@@ -1331,6 +1394,7 @@ namespace vMenuClient.data
                 "POUNDER2",
                 "STOCKADE",
                 "STOCKADE3",
+                "STOCKADE4", // MONEY FRONTS (MP2025_01) DLC - Requires b3570
                 "TERBYTE",
             };
             #endregion
@@ -1426,6 +1490,63 @@ namespace vMenuClient.data
                 }
                 return vehs.ToArray();
             }
+        }
+
+        /// <summary>
+        /// Values taken from `SET_VEHICLE_MOD` native
+        /// </summary>
+        public enum ModType
+        {
+            VMT_SPOILER = 0,
+            VMT_BUMPER_F = 1,
+            VMT_BUMPER_R = 2,
+            VMT_SKIRT = 3,
+            VMT_EXHAUST = 4,
+            VMT_CHASSIS = 5,
+            VMT_GRILL = 6,
+            VMT_BONNET = 7,
+            VMT_WING_L = 8,
+            VMT_WING_R = 9,
+            VMT_ROOF = 10,
+            VMT_ENGINE = 11,
+            VMT_BRAKES = 12,
+            VMT_GEARBOX = 13,
+            VMT_HORN = 14,
+            VMT_SUSPENSION = 15,
+            VMT_ARMOUR = 16,
+            VMT_NITROUS = 17,
+            VMT_TURBO = 18,
+            VMT_SUBWOOFER = 19,
+            VMT_TYRE_SMOKE = 20,
+            VMT_HYDRAULICS = 21,
+            VMT_XENON_LIGHTS = 22,
+            VMT_WHEELS = 23,
+            VMT_WHEELS_REAR_OR_HYDRAULICS = 24,
+            VMT_PLTHOLDER = 25,
+            VMT_PLTVANITY = 26,
+            VMT_INTERIOR1 = 27,
+            VMT_INTERIOR2 = 28,
+            VMT_INTERIOR3 = 29,
+            VMT_INTERIOR4 = 30,
+            VMT_INTERIOR5 = 31,
+            VMT_SEATS = 32,
+            VMT_STEERING = 33,
+            VMT_KNOB = 34,
+            VMT_PLAQUE = 35,
+            VMT_ICE = 36,
+            VMT_TRUNK = 37,
+            VMT_HYDRO = 38,
+            VMT_ENGINEBAY1 = 39,
+            VMT_ENGINEBAY2 = 40,
+            VMT_ENGINEBAY3 = 41,
+            VMT_CHASSIS2 = 42,
+            VMT_CHASSIS3 = 43,
+            VMT_CHASSIS4 = 44,
+            VMT_CHASSIS5 = 45,
+            VMT_DOOR_L = 46,
+            VMT_DOOR_R = 47,
+            VMT_LIVERY_MOD = 48,
+            VMT_LIGHTBAR = 49,
         }
     }
 }
