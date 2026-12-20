@@ -20,6 +20,7 @@ namespace vMenuClient
 
         public MenuCheckboxItem clientSidedEnabled;
         public MenuListItem timeDataList;
+        public MenuListItem minuteDataList;
         public static Dictionary<uint, MenuItem> weatherHashMenuIndex = new Dictionary<uint, MenuItem>();
         public List<string> weatherListData = new List<string>() { "Clear", "Extrasunny", "Clouds", "Overcast", "Rain", "Clearing", "Thunder", "Smog", "Foggy", "Xmas", "Snowlight", "Blizzard", "Snow", "Halloween", "Neutral" };
         public MenuListItem weatherList;
@@ -43,6 +44,14 @@ namespace vMenuClient
             }
             timeDataList = new MenuListItem("Change Time", timeData, 12, "Select time of day.");
             menu.AddMenuItem(timeDataList);
+
+            List<string> minuteData = new List<string>();
+            for (var i = 0; i < 60; i++)
+            {
+                minuteData.Add(i.ToString("D2"));
+            }
+            minuteDataList = new MenuListItem("Change Minute", minuteData, 0, "Select minute of the hour.");
+            menu.AddMenuItem(minuteDataList);
 
             weatherList = new MenuListItem("Change Weather", weatherListData, 0, "Select weather.");
             menu.AddMenuItem(weatherList);
