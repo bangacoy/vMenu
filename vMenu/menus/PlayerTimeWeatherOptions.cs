@@ -66,6 +66,7 @@ namespace vMenuClient
                         ClearOverrideWeather();
                         ClearWeatherTypePersist();
                         SetWeatherTypeNowPersist(EventManager.GetServerWeather);
+                        NetworkOverrideClockTime(EventManager.GetServerHours, EventManager.GetServerMinutes, 0);
                     }
                 }
             };            
