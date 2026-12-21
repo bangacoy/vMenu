@@ -851,6 +851,17 @@ namespace vMenuClient
                 AddMenu(Menu, menu, button);
             }
 
+            // Add Enhanced Camera menu.
+            if (CustomCamera.MainMenu.Instance != null)
+            {
+                var enhancedCamMenu = CustomCamera.MainMenu.Instance.GetMenu();
+                var enhancedCamButton = new MenuItem("Enhanced Camera", "Open this submenu for enhanced Camera options.")
+                {
+                    Label = "→→→"
+                };
+                AddMenu(Menu, enhancedCamMenu, enhancedCamButton);
+            }
+
             // Add misc settings menu.
             {
                 MiscSettingsMenu = new MiscSettings();
