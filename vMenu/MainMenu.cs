@@ -786,7 +786,7 @@ namespace vMenuClient
             {
                 PlayerTimeWeatherOptionsMenu = new PlayerTimeWeatherOptions();
                 Menu menu2 = PlayerTimeWeatherOptionsMenu.GetMenu();
-                MenuItem button2 = new MenuItem("Time & Weather Options", "Change all time & weather related options here.")
+                MenuItem button2 = new MenuItem("World Options", "Change client-side time and weather options.")
                 {
                     Label = "→→→"
                 };
