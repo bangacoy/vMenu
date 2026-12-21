@@ -61,6 +61,8 @@ namespace CustomCamera
                 }
             }
 
+            // Load config parameters (enables chase & drone camera)
+            SetConfigParameters();
             // Setup main menu and submenus
             CreateSubmenus();
             // Initiate tick
