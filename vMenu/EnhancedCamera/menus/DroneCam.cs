@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using CitizenFX.Core;
@@ -704,12 +704,21 @@ namespace CustomCamera
             Vehicle[] vehs = World.GetAllVehicles();
             Vehicle closestVeh = null;
 
+            if (MainMenu.droneCamera == null)
+            {
+                return null;
+            }
+
             if (vehs != null)
             {
                 foreach (Vehicle veh in vehs)
                 {
+                    if (veh == null)
+                    {
+                        continue;
+                    }
                     float distance = Vector3.Distance(GetEntityCoords(veh.Handle, true), MainMenu.droneCamera.Position);
-                    if ((distance <= smallestDistance) && (veh != null))
+                    if (distance <= smallestDistance)
                     {
                         smallestDistance = distance;
                         closestVeh = veh;
