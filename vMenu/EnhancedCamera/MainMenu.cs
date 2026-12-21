@@ -428,32 +428,8 @@ namespace CustomCamera
         }
 
         private static void SetConfigParameters() {
-            Dictionary<string, string> config = LoadConfig();
-
-            // Set menu key
-            config.TryGetValue("toggleMenu", out string value);
-            if (int.TryParse(value, out int result)) {
-                MenuToggleControl = (Control)result;
-            } else {
-                MenuToggleControl = (Control)344;
-            }
-            MenuController.MenuToggleKey = MenuToggleControl;
-
-            // Set chase and drone camera bools
-            config.TryGetValue("chaseCameraEnabled", out string chaseCamEnabledStr);
-            if (int.TryParse(chaseCamEnabledStr, out int chaseCamEnabled)) {
-                chaseCameraConfigEnabled = (chaseCamEnabled==1)?(true):(false);
-            } else {
-                chaseCameraConfigEnabled = true;
-            }
-
-            config.TryGetValue("droneCameraEnabled", out string droneCameraEnabledStr);
-            if (int.TryParse(droneCameraEnabledStr, out int droneCameraEnabled)) {
-                droneCameraConfigEnabled = (droneCameraEnabled == 1) ? (true) : (false);
-            } else {
-                droneCameraConfigEnabled = true;
-            }
-
+            chaseCameraConfigEnabled = true;
+            droneCameraConfigEnabled = true;
         }
 
         public static async Task<string> GetUserInput(string windowTitle, string defaultText, int maxInputLength)
