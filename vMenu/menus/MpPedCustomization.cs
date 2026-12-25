@@ -819,14 +819,17 @@ namespace vMenuClient.menus
             {
                 int characterCategoryIndex = categoryNames.IndexOf(currentCharacter.Category);
 
-                categoryBtn.ListIndex = characterCategoryIndex;
+                categoryBtn.ListIndex = characterCategoryIndex >= 0 ? characterCategoryIndex : 0;
             }
             else
             {
                 categoryBtn.ListIndex = 0;
             }
 
-            categoryBtn.RightIcon = categoryIcons[categoryBtn.ListIndex];
+            if (categoryIcons.Count > 0 && categoryBtn.ListIndex >= 0 && categoryBtn.ListIndex < categoryIcons.Count)
+            {
+                categoryBtn.RightIcon = categoryIcons[categoryBtn.ListIndex];
+            }
 
             createCharacterMenu.RefreshIndex();
             appearanceMenu.RefreshIndex();
