@@ -1585,12 +1585,6 @@ namespace vMenuClient.menus
                     ForceVehicleEngineAudio(GetPlayersLastVehicle(), engineSoundsListItem.GetCurrentSelection());
             };
             #endregion
-            #endregion
-                
-            #region Vehicle Colors Submenu Stuff
-            // primary menu
-            var primaryColorsMenu = new Menu("Vehicle Colors", "Primary Colors");
-            MenuController.AddSubmenu(VehicleColorsMenu, primaryColorsMenu);
 
             VehicleDoorsMenu.AddMenuItem(LF);
             VehicleDoorsMenu.AddMenuItem(RF);
