@@ -25,6 +25,7 @@ namespace vMenuClient.menus
 
         // Submenus
         public Menu VehicleModMenu { get; private set; }
+        public Menu VehicleEngineSoundsMenu { get; private set; }
         public Menu VehicleDoorsMenu { get; private set; }
         public Menu VehicleWindowsMenu { get; private set; }
         public Menu VehicleComponentsMenu { get; private set; }
@@ -110,6 +111,10 @@ namespace vMenuClient.menus
                 Label = "→→→"
             };
             var windowsMenuBtn = new MenuItem("Vehicle Windows", "Roll your windows up/down or remove/restore your vehicle windows here.")
+            {
+                Label = "→→→"
+            };
+            var engineSoundsMenuBtn = new MenuItem("Engine Sounds", "Change engine sounds for your car.")
             {
                 Label = "→→→"
             };
@@ -267,7 +272,9 @@ namespace vMenuClient.menus
             VehicleColorsMenu = new Menu("Vehicle Colors", "Vehicle Colors");
             DeleteConfirmMenu = new Menu("Confirm Action", "Delete Vehicle, Are You Sure?");
             VehicleUnderglowMenu = new Menu("Vehicle Neon Kits", "Vehicle Neon Underglow Options");
+            VehicleEngineSoundsMenu = new Menu("Engine Sounds", "Engine Sounds");
 
+            MenuController.AddSubmenu(menu, VehicleEngineSoundsMenu);
             MenuController.AddSubmenu(menu, VehicleModMenu);
             MenuController.AddSubmenu(menu, VehicleDoorsMenu);
             MenuController.AddSubmenu(menu, VehicleWindowsMenu);
@@ -341,6 +348,10 @@ namespace vMenuClient.menus
             {
                 menu.AddMenuItem(cleanVehicle); // CLEAN VEHICLE
                 menu.AddMenuItem(setDirtLevel); // SET DIRT LEVEL
+            }
+            if (IsAllowed(Permission.VOEngineSounds))
+            {
+                menu.AddMenuItem(engineSoundsMenuBtn);
             }
             if (IsAllowed(Permission.VOMod)) // MOD MENU
             {
@@ -491,6 +502,7 @@ namespace vMenuClient.menus
             #endregion
 
             #region Bind Submenus to their buttons.
+            MenuController.BindMenuItem(menu, VehicleEngineSoundsMenu, engineSoundsMenuBtn);
             MenuController.BindMenuItem(menu, VehicleModMenu, modMenuBtn);
             MenuController.BindMenuItem(menu, VehicleDoorsMenu, doorsMenuBtn);
             MenuController.BindMenuItem(menu, VehicleWindowsMenu, windowsMenuBtn);
