@@ -3260,7 +3260,7 @@ namespace vMenuClient
             await Delay(100);
             if (MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu.clientSidedEnabled.Checked)
             {
-                NetworkOverrideClockTime(MainMenu.PlayerTimeWeatherOptionsMenu.timeDataList.ListIndex, 0, 0);
+                NetworkOverrideClockTime(MainMenu.PlayerTimeWeatherOptionsMenu.timeDataList.ListIndex, MainMenu.PlayerTimeWeatherOptionsMenu.minuteDataList.ListIndex, 0);
             }
         }        
         #endregion
