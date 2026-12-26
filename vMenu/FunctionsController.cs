@@ -3244,23 +3244,28 @@ namespace vMenuClient
         public async Task PlayerWeatherOptions()
         {
             await Delay(100);
-            if (MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu.clientSidedEnabled.Checked)
+            if (MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu.OverrideWeather)
             {
+                var ptw = MainMenu.PlayerTimeWeatherOptionsMenu;
+                SetArtificialLightsState(ptw.LocalBlackout);
+                SetArtificialLightsStateAffectsVehicles(false);
+                SetRainLevel(ptw.RainIntensity);
                 ClearOverrideWeather();
                 ClearWeatherTypePersist();
-                SetWeatherTypeOverTime(MainMenu.PlayerTimeWeatherOptionsMenu.weatherList.GetCurrentSelection(), 0.0f);
-                SetWeatherTypePersist(MainMenu.PlayerTimeWeatherOptionsMenu.weatherList.GetCurrentSelection());
-                SetWeatherTypeNow(MainMenu.PlayerTimeWeatherOptionsMenu.weatherList.GetCurrentSelection());
-                SetWeatherTypeNowPersist(MainMenu.PlayerTimeWeatherOptionsMenu.weatherList.GetCurrentSelection());
+                SetWeatherTypeOverTime(ptw.LocalWeather, 0.0f);
+                SetWeatherTypePersist(ptw.LocalWeather);
+                SetWeatherTypeNow(ptw.LocalWeather);
+                SetWeatherTypeNowPersist(ptw.LocalWeather);
             }
         }
 
         public async Task PlayerTimeOptions()
         {
             await Delay(100);
-            if (MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu.clientSidedEnabled.Checked)
+            if (MainMenu.PlayerTimeWeatherOptionsMenu != null && MainMenu.PlayerTimeWeatherOptionsMenu.OverrideTime && MainMenu.PlayerTimeWeatherOptionsMenu.FreezeTime)
             {
-                NetworkOverrideClockTime(MainMenu.PlayerTimeWeatherOptionsMenu.timeDataList.ListIndex, 0, 0);
+                var ptw = MainMenu.PlayerTimeWeatherOptionsMenu;
+                NetworkOverrideClockTime(ptw.LocalHour, ptw.LocalMinute, 0);
             }
         }        
         #endregion

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -232,7 +232,7 @@ namespace vMenuClient
         {
             if (MainMenu.PlayerTimeWeatherOptionsMenu != null)
             {
-                if (!MainMenu.PlayerTimeWeatherOptionsMenu.ClientWeatherTimeBool)
+                if (!MainMenu.PlayerTimeWeatherOptionsMenu.OverrideWeather)
                 {
                     await UpdateWeatherParticles();
                     SetArtificialLightsState(IsBlackoutEnabled);
@@ -257,7 +257,7 @@ namespace vMenuClient
         {
             if (MainMenu.PlayerTimeWeatherOptionsMenu != null)            
             {
-                if (!MainMenu.PlayerTimeWeatherOptionsMenu.ClientWeatherTimeBool)
+                if (!MainMenu.PlayerTimeWeatherOptionsMenu.OverrideTime)
                 {
                     NetworkOverrideClockTime(GetServerHours, GetServerMinutes, 0);
                     if (IsServerTimeFrozen || IsServerTimeSyncedWithMachineTime)
